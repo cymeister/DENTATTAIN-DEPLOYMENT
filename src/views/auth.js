@@ -38,10 +38,7 @@ export function viewLogin() {
       '<div class="row wrap" style="justify-content:space-between"><label class="check"><input type="checkbox" name="keep"> Keep me signed in on this device (7 days)</label><button type="button" class="link-btn small" data-a="loginView" data-v="reset">Forgot password?</button></div>' +
       '<button class="btn primary block" type="submit"' + (locked || L.busy ? ' disabled' : '') + (L.busy ? ' aria-busy="true"' : '') + '>' + (locked ? 'Sign-in paused, try again shortly' : L.busy ? 'Verifying…' : 'Sign in') + '</button>' +
       '<p class="small muted">New patient? <a href="#/register">Create a patient account</a> to book online, join the waitlist and send feedback. Staff accounts are issued by the clinic administrator.</p>' +
-      '</form>' +
-      '<div class="well col gap-6 mt-8"><span class="eyebrow">Demo accounts · click to fill email</span><div class="demo-accts">' +
-      DEMO.map((d, i) => '<button type="button" data-a="demoFill" data-i="' + i + '"><b>' + esc(d.label) + '</b>' + esc(d.name) + '</button>').join('') + '</div>' +
-      '<span class="xs muted">Demo passwords are listed in the project README.</span></div>';
+      '</form>'; //Removed Demo Account Box from Login Page
   }
   const up = DB.appts.filter((a) => a.date >= todayISO() && (a.status === 'Pending' || a.status === 'Confirmed'));
   const curves = modelCurves();
